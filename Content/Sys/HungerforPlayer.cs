@@ -307,8 +307,8 @@ public class HungerforPlayer : ModPlayer
                 {
                     if (Main.tile[x + i, y + j].TileType == ModContent.TileType<Placeable.Tiles.烤肉篝火>())
                     {
-                        Player.AddBuff(87, 2, false, false);
-                        Player.AddBuff(ModContent.BuffType<饱食之火>(), 2, false, false);
+                        Player.AddBuff(87, 2);
+                        Player.AddBuff(ModContent.BuffType<饱食之火>(), 2);
                         break;
                     }
                 }

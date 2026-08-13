@@ -43,7 +43,7 @@ namespace SAA.Content.Sys
             }
             return true;
         }
-        public override void RandomUpdate(int i, int j, int type)
+        public override void RandomUpdate(int i, int j, int type, bool underground)
         {
             if (j < Main.maxTilesY - 300 && j > Main.worldSurface)
             {

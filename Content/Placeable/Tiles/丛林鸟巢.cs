@@ -46,7 +46,7 @@ namespace SAA.Content.Placeable.Tiles
                 }
             }
         }
-        public override void RandomUpdate(int i, int j)
+        public override void RandomUpdate(int i, int j, bool underground)
         {
             TryGrow(i, j, false);
         }

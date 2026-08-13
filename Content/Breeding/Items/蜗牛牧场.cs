@@ -12,7 +12,7 @@ namespace SAA.Content.Breeding.Items
             CreateRecipe()
             .AddIngredient<奶蜗牛>()
             .AddIngredient(ItemID.WaterBucket, 2)
-            .AddRecipeGroup(RecipeGroupID.IronBar, 6)
+            .AddRecipeGroup(RecipeGroups.IronBar, 6)
             .Register();
         }
     }

@@ -10,7 +10,7 @@ namespace SAA.Content.Breeding.Items
             CreateRecipe()
             .AddIngredient(ItemID.WaterBucket, 4)
             .AddIngredient(ItemID.Glass, 6)
-            .AddRecipeGroup(RecipeGroupID.IronBar, 8)
+            .AddRecipeGroup(RecipeGroups.IronBar, 8)
             .Register();
         }
     }

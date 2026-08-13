@@ -137,10 +137,6 @@
                 }
                 return default;
             }
-            public static implicit operator AddGroupInfo(string name)
-            {
-                return RecipeGroup.recipeGroupIDs.TryGetValue(name, out int id) ? new AddGroupInfo(id) : default;
-            }
             public static implicit operator AddGroupInfo(RecipeGroup group)
             {
                 return new AddGroupInfo(group.RegisteredId);
@@ -157,10 +153,6 @@
                 }
                 return default;
             }
-            public static implicit operator AddGroupInfo((string, int) param)
-            {
-                return RecipeGroup.recipeGroupIDs.TryGetValue(param.Item1, out int id) ? new AddGroupInfo(id, param.Item2) : default;
-            }
             public static implicit operator AddGroupInfo((RecipeGroup, int) param)
             {
                 return new AddGroupInfo(param.Item1.RegisteredId, param.Item2);
@@ -168,20 +160,6 @@
             public static implicit operator int(AddGroupInfo info)
             {
                 return info.GroupID;
-            }
-            public static implicit operator string(AddGroupInfo info)
-            {
-                using (var keys = RecipeGroup.recipeGroupIDs.Keys.GetEnumerator())
-                {
-                    while (keys.MoveNext())
-                    {
-                        if (RecipeGroup.recipeGroupIDs[keys.Current] == info.GroupID)
-                        {
-                            return keys.Current;
-                        }
-                    }
-                }
-                return string.Empty;
             }
             public static implicit operator RecipeGroup(AddGroupInfo info)
             {
@@ -294,112 +272,6 @@
                     recipe.AddTile(info.Type);
                 }
             }
-            return recipe;
-        }
-        public static Recipe AddLiquid(this Recipe recipe, int liquidtype, int liquidamount, byte leastamount = 200)
-        {
-            recipe.Conditions.RemoveAll(new Predicate<Condition>((condition) =>
-            {
-                switch (liquidtype)
-                {
-                    case 0:
-                        {
-                            return condition.Description.Value == "water";
-                        }
-                    case 1:
-                        {
-                            return condition.Description.Value == "lava";
-                        }
-                    case 2:
-                        {
-                            return condition.Description.Value == "honey";
-                        }
-                }
-                return false;
-            }));
-            string text;
-            switch (liquidtype)
-            {
-                case 0:
-                    {
-                        text = "water";
-                        break;
-                    }
-                case 1:
-                    {
-                        text = "lava";
-                        break;
-                    }
-                case 2:
-                    {
-                        text = "honey";
-                        break;
-                    }
-                default:
-                    {
-                        return recipe;
-                    }
-            }
-            float v = liquidamount / 255f;
-            recipe.AddCondition(Language.GetText("Mods.I.Recipe.AddCondition").WithFormatArgs(Math.Round(v, 1), text),
-                () =>
-                {
-                    int x = (int)(Main.LocalPlayer.Center.X / 16);
-                    int y = (int)Main.LocalPlayer.Center.Y;
-                    int r = 0;
-                    for (int i = x - 4; i <= x + 4; i++)
-                    {
-                        for (int j = y - 4; j <= y + 4; j++)
-                        {
-                            int lt = Main.tile[i, j].LiquidType;
-                            byte la = Main.tile[i, j].LiquidAmount;
-                            switch (liquidtype)
-                            {
-                                case 0:
-                                    {
-                                        if (lt == 0 && lt >= leastamount)
-                                        {
-                                            r += la;
-                                        }
-                                        else if (TileID.Sets.CountsAsWaterSource[lt])
-                                        {
-                                            r += 255;
-                                        }
-                                        break;
-                                    }
-                                case 1:
-                                    {
-                                        if (lt == 1 && lt >= leastamount)
-                                        {
-                                            r += la;
-                                        }
-                                        else if (TileID.Sets.CountsAsLavaSource[lt])
-                                        {
-                                            r += 255;
-                                        }
-                                        break;
-                                    }
-                                case 2:
-                                    {
-                                        if (lt == 2 && lt >= leastamount)
-                                        {
-                                            r += la;
-                                        }
-                                        else if (TileID.Sets.CountsAsHoneySource[lt])
-                                        {
-                                            r += 255;
-                                        }
-                                        break;
-                                    }
-                            }
-                            if (r > liquidamount)
-                            {
-                                return true;
-                            }
-                        }
-                    }
-                    return false;
-                });
             return recipe;
         }
         public static Recipe AddNPC(this Recipe recipe, int npctype, int amount = 1, float range = 64, bool killnpc = false)
@@ -632,59 +504,6 @@
                     action(recipe);
                 }
             }
-        }
-        public static bool UseWood(this Recipe recipe, int invType, int reqType)
-        {
-            return recipe.HasRecipeGroup(RecipeGroupID.Wood) && RecipeGroup.recipeGroups[RecipeGroupID.Wood].ContainsItem(invType) && RecipeGroup.recipeGroups[RecipeGroupID.Wood].ContainsItem(reqType);
-        }
-        public static bool UseIronBar(this Recipe recipe, int invType, int reqType)
-        {
-            return recipe.HasRecipeGroup(RecipeGroupID.IronBar) && RecipeGroup.recipeGroups[RecipeGroupID.IronBar].ContainsItem(invType) && RecipeGroup.recipeGroups[RecipeGroupID.IronBar].ContainsItem(reqType);
-        }
-        public static bool UseSand(this Recipe recipe, int invType, int reqType)
-        {
-            return recipe.HasRecipeGroup(RecipeGroupID.Sand) && RecipeGroup.recipeGroups[RecipeGroupID.Sand].ContainsItem(invType) && RecipeGroup.recipeGroups[RecipeGroupID.Sand].ContainsItem(reqType);
-        }
-        public static bool UseFragment(this Recipe recipe, int invType, int reqType)
-        {
-            return recipe.HasRecipeGroup(RecipeGroupID.Fragment) && RecipeGroup.recipeGroups[RecipeGroupID.Fragment].ContainsItem(invType) && RecipeGroup.recipeGroups[RecipeGroupID.Fragment].ContainsItem(reqType);
-        }
-        public static bool UsePressurePlate(this Recipe recipe, int invType, int reqType)
-        {
-            return recipe.HasRecipeGroup(RecipeGroupID.PressurePlate) && RecipeGroup.recipeGroups[RecipeGroupID.PressurePlate].ContainsItem(invType) && RecipeGroup.recipeGroups[RecipeGroupID.PressurePlate].ContainsItem(reqType);
-        }
-        public static bool CheckTileRequire(this Recipe recipe)
-        {
-            int index = 0;
-            while (index < recipe.requiredTile.Count && recipe.requiredTile[index] > 0 && recipe.requiredTile[index] < TileLoader.TileCount)
-            {
-                if (!Main.LocalPlayer.adjTile[recipe.requiredTile[index]])
-                {
-                    return false;
-                }
-                index++;
-            }
-            return true;
-        }
-        public static bool CheckCondition(this Recipe recipe)
-        {
-            if (!(!recipe.HasCondition(Condition.NearWater) || Main.LocalPlayer.adjWater &
-                            !recipe.HasCondition(Condition.NearHoney) || recipe.HasCondition(Condition.NearHoney) == Main.LocalPlayer.adjHoney &
-                            !recipe.HasCondition(Condition.NearLava) || recipe.HasCondition(Condition.NearLava) == Main.LocalPlayer.adjLava &
-                            !recipe.HasCondition(Condition.InSnow) || Main.LocalPlayer.ZoneSnow &
-                            !recipe.HasCondition(Condition.InGraveyard) || Main.LocalPlayer.ZoneGraveyard))
-            {
-                return false;
-            }
-            foreach (Condition condition in recipe.Conditions)
-            {
-                // RecipeAvaliable
-                if (!condition.IsMet())
-                {
-                    return false;
-                }
-            }
-            return true;
         }
         #endregion
     }

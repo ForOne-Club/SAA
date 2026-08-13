@@ -37,9 +37,9 @@ namespace SAA.Content.NPCs
                 new FlavorTextBestiaryInfoElement("奶蜗牛的体液具有一定的腐蚀性，但是它却有着能把腐化之地的污水净化成鲜奶的能力，真是了不起！")
             });
         }
-        public override float SpawnChance(NPCSpawnInfo spawnInfo)
+        public override float SpawnChance(NPC.Spawner spawner)
         {
-            return (spawnInfo.Player.ZoneDirtLayerHeight || spawnInfo.Player.ZoneRockLayerHeight) && spawnInfo.Player.ZoneCorrupt ? 0.08f : 0;
+            return (spawner.Player.ZoneDirtLayerHeight || spawner.Player.ZoneRockLayerHeight) && spawner.Player.ZoneCorrupt ? 0.08f : 0;
         }
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {

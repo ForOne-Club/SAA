@@ -23,7 +23,7 @@ namespace SAA.Content.Placeable
         {
             Recipe recipe = CreateRecipe();
             recipe.AddIngredient(ItemID.IceBlock, 20);
-            recipe.AddRecipeGroup(RecipeGroupID.IronBar, 10);
+            recipe.AddRecipeGroup(RecipeGroups.IronBar, 10);
             recipe.AddTile(TileID.Anvils);
             recipe.Register();
         }

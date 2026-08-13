@@ -25,9 +25,9 @@ public class FoodLifeSystem : ModSystem
                     {
                         冰箱 = true;
                     }
-                    for (int inventoryIndex = 0; inventoryIndex < 40; inventoryIndex++)
+                    for (int inventoryIndex = 0; inventoryIndex < chest.maxItems; inventoryIndex++)
                     {
-                        if (chest.item[inventoryIndex] != null && chest.item[inventoryIndex].stack > 0)
+                        if (chest.item[inventoryIndex] != null && chest.item[inventoryIndex].type > 0 && chest.item[inventoryIndex].stack > 0)
                         {
                             if (chest.item[inventoryIndex].GetGlobalItem<HungerforItem>().ShelfLife > 0)
                             {

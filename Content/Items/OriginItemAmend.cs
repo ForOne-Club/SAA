@@ -10,7 +10,7 @@
             .Register();
             Recipe.Create(1991)//捕虫网
             .AddIngredient(ItemID.Cobweb, 10)
-            .AddRecipeGroup(RecipeGroupID.IronBar)
+            .AddRecipeGroup(RecipeGroups.IronBar)
             .AddTile(TileID.Loom)
             .Register();
             Recipe.Create(254, 2)//黑线

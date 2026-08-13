@@ -67,7 +67,7 @@ namespace SAA.Content.Foods
             .Register();
             //冰淇淋
             Recipe.Create(4026)
-            .AddRecipeGroup(RecipeGroupID.Fruit)
+            .AddRecipeGroup(RecipeGroups.Fruit)
             .AddIngredient<牛奶>()
             .AddIngredient<蛋>()
             .AddTile(ModContent.TileType<冰箱>())
@@ -77,7 +77,7 @@ namespace SAA.Content.Foods
             .AddIngredient<奶油>()
             .AddIngredient<酸奶>()
             .AddIngredient<牛奶>(2)
-            .AddRecipeGroup(RecipeGroupID.Fruit, 2)
+            .AddRecipeGroup(RecipeGroups.Fruit, 2)
             .AddTile(ModContent.TileType<冰箱>())
             .Register();
 
@@ -92,36 +92,37 @@ namespace SAA.Content.Foods
         }
         public override void AddRecipeGroups()
         {
+            //TODO:水果合成组的原版修改
             //直接修改原版合成组
-            RecipeGroup rec = new RecipeGroup(() => Lang.misc[37].Value + " " + Language.GetTextValue("Misc.Fruit"), 4009, 4282, 4283, 4284, 4285, 4286, 4287, 4288, 4289, 4290, 4291, 4292, 4293, 4294, 4295, 4296, 4297, 5277, 5278, ModContent.ItemType<蓝莓>());
-            RecipeGroupID.Fruit = RecipeGroup.RegisterGroup("Fruit", rec);
+            //RecipeGroup rec = new RecipeGroup(() => Lang.misc[37].Value + " " + Language.GetTextValue("Misc.Fruit"), 4009, 4282, 4283, 4284, 4285, 4286, 4287, 4288, 4289, 4290, 4291, 4292, 4293, 4294, 4295, 4296, 4297, 5277, 5278, ModContent.ItemType<蓝莓>());
+            //RecipeGroups.Fruit = RecipeGroup.RegisterGroup("Fruit", rec);
         }
         public override void PostAddRecipes()
         {
-            if (RecipeSupport.TryFindRecipes(new Predicate<Recipe>((r) => r.createItem.type == ItemID.RoastedDuck && r.requiredTile.Contains(TileID.CookingPots)), out IEnumerable<Recipe> recipe1))
+            if (RecipeSupport.TryFindRecipes(new Predicate<Recipe>((r) => r.createItem.type == ItemID.RoastedDuck && r.requiredTile==TileID.CookingPots), out IEnumerable<Recipe> recipe1))
             {
                 foreach (Recipe rec in recipe1)
                 {
-                    rec.requiredTile.RemoveAll(new Predicate<int>((tile) => tile == TileID.CookingPots));
-                    rec.requiredTile.Add(ModContent.TileType<烤肉篝火>());
+                    rec.RemoveTile(TileID.CookingPots);
+                    rec.AddTile(ModContent.TileType<烤肉篝火>());
                 }
             }
-            if (RecipeSupport.TryFindRecipes(new Predicate<Recipe>((r) => r.createItem.type == ItemID.RoastedBird && r.requiredTile.Contains(TileID.CookingPots)), out IEnumerable<Recipe> recipe2))
+            if (RecipeSupport.TryFindRecipes(new Predicate<Recipe>((r) => r.createItem.type == ItemID.RoastedBird && r.requiredTile==TileID.CookingPots), out IEnumerable<Recipe> recipe2))
             {
                 foreach (Recipe rec in recipe2)
                 {
-                    rec.requiredTile.RemoveAll(new Predicate<int>((tile) => tile == TileID.CookingPots));
-                    rec.requiredTile.Add(ModContent.TileType<烤肉篝火>());
-                }
-            }
-            if (RecipeSupport.TryFindRecipes(new Predicate<Recipe>((r) => r.createItem.type == ItemID.GrilledSquirrel && r.requiredTile.Contains(TileID.CookingPots)), out IEnumerable<Recipe> recipe3))
+					rec.RemoveTile(TileID.CookingPots);
+					rec.AddTile(ModContent.TileType<烤肉篝火>());
+				}
+			}
+            if (RecipeSupport.TryFindRecipes(new Predicate<Recipe>((r) => r.createItem.type == ItemID.GrilledSquirrel && r.requiredTile == TileID.CookingPots), out IEnumerable<Recipe> recipe3))
             {
                 foreach (Recipe rec in recipe3)
                 {
-                    rec.requiredTile.RemoveAll(new Predicate<int>((tile) => tile == TileID.CookingPots));
-                    rec.requiredTile.Add(ModContent.TileType<烤肉篝火>());
-                }
-            }
+					rec.RemoveTile(TileID.CookingPots);
+					rec.AddTile(ModContent.TileType<烤肉篝火>());
+				}
+			}
             //南瓜派
             if (RecipeSupport.TryFindRecipes(new Predicate<Recipe>((r) => r.createItem.type == ItemID.PumpkinPie), out IEnumerable<Recipe> recipe4))
             {
@@ -135,8 +136,8 @@ namespace SAA.Content.Foods
             {
                 foreach (Recipe rec in recipe5)
                 {
-                    rec.requiredTile.Clear();
-                    rec.requiredTile.Add(ModContent.TileType<冰箱>());
+                    rec.RemoveTile(-1);
+                    rec.AddTile(ModContent.TileType<冰箱>());
                 }
             }
             //茶
@@ -152,7 +153,7 @@ namespace SAA.Content.Foods
         }
         private static void SetCookRecipe()//增加烹饪配方(配种配方)
         {
-            if (RecipeSupport.TryFindRecipes(new Predicate<Recipe>((r) => r.requiredTile.Contains(TileID.CookingPots)), out IEnumerable<Recipe> recipe))
+            if (RecipeSupport.TryFindRecipes(new Predicate<Recipe>((r) => r.requiredTile==TileID.CookingPots), out IEnumerable<Recipe> recipe))
             {
                 foreach (Recipe rec in recipe)
                 {
@@ -169,14 +170,15 @@ namespace SAA.Content.Foods
                                 bool add = false;
                                 for (int j = 0; j < rec.acceptedGroups.Count; j++)
                                 {
-                                    if (RecipeGroup.recipeGroups[rec.acceptedGroups[j]].IconicItemId == rec.requiredItem[i].type)//认定这是一个材料组
-                                    {
-                                        requiregroup.Add(new Point(rec.acceptedGroups[j], rec.requiredItem[i].stack));
-                                        add = true;
-                                        break;
-                                    }
-                                }
-                                if (!add)
+									//TODO:IconicItemId暂时不知道怎么修
+									//if (RecipeGroup.recipeGroups[rec.acceptedGroups[j]].IconicItemId == rec.requiredItem[i].type)//认定这是一个材料组
+									//{
+									//    requiregroup.Add(new Point(rec.acceptedGroups[j], rec.requiredItem[i].stack));
+									//    add = true;
+									//    break;
+									//}
+								}
+								if (!add)
                                 {
                                     require.Add(new Point(rec.requiredItem[i].type, rec.requiredItem[i].stack));
                                 }

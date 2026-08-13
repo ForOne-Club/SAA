@@ -75,14 +75,14 @@ namespace SAA.Content.Sys
                     shop.Add(ModContent.ItemType<向日葵种子>());
                     if (shop.TryGetEntry(ItemID.Sunflower, out NPCShop.Entry entry))
                     {
-                        _ = entry.Disable();//禁止售卖
+                        entry.Disable();//禁止售卖
                     }
                 }
                 if (shop.NpcType == NPCID.Merchant)
                 {
                     if (shop.TryGetEntry(1786, out NPCShop.Entry entry))
                     {
-                        _ = entry.Disable();//禁止售卖
+                        entry.Disable();//禁止售卖
                     }
                     shop.Add(1786);
                     shop.Add(ModContent.ItemType<锄头>());

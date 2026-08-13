@@ -22,7 +22,7 @@
         public override void AddRecipes()
         {
             Recipe recipe = CreateRecipe();
-            recipe.AddRecipeGroup(RecipeGroupID.Wood, 15);
+            recipe.AddRecipeGroup(RecipeGroups.Wood, 15);
             recipe.AddTile(TileID.WorkBenches);
             recipe.Register();
         }

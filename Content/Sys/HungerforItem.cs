@@ -1,4 +1,5 @@
-﻿using SAA.Content.Buffs;
+﻿using MonoMod.Cil;
+using SAA.Content.Buffs;
 using SAA.Content.DamageClasses;
 using SAA.Content.Foods;
 using SAA.Content.Items;
@@ -19,105 +20,46 @@ namespace SAA.Content.Sys
         public int ShelfLifeMax = -1;//保质期上限
         public override void Load()
         {
-            On_Player.QuickBuff += QuickBuffFixForHunger;//变成了快速吃饱，悲
+            IL_Player.QuickBuff += IL_Player_QuickBuff;//变成了快速吃饱，悲
             base.Load();
         }
-        private void QuickBuffFixForHunger(On_Player.orig_QuickBuff orig, Player self)
+
+        private void IL_Player_QuickBuff(ILContext il)
         {
-            if (self.cursed || self.CCed || self.dead)
+            var cursor = new ILCursor(il);
+            if (cursor.TryGotoNext(MoveType.After,
+                i => i.MatchLdarg0(),
+                i => i.MatchCall(out _),
+                i => i.MatchStloc1()))
             {
-                return;
-            }
-            SoundStyle? legacySoundStyle = null;
-            if (self.CountBuffs() == Player.MaxBuffs)
-            {
-                return;
-            }
-            Item item = QuickBuff_PickBestFoodItem(self);
-            if (item != null)
-            {
-                legacySoundStyle = item.UseSound;
-                //int num = item.buffTime;
-                //if (num == 0)
-                //{
-                //    num = 3600;
-                //}
-                //self.AddBuff(item.buffType, num, true, false);
-                if (item.consumable && ItemLoader.ConsumeItem(item, self))
+                cursor.Index--;
+                cursor.EmitLdarg0();
+                cursor.EmitDelegate<Func<Item, Player, Item>>((item, player) =>
                 {
-                    item.stack--;
-                    if (item.stack <= 0)
-                    {
-                        item.TurnToAir();
-                    }
+                    return QuickBuff_PickBestFoodItem(player);
+                });
+            }
+
+            if (cursor.TryGotoNext(MoveType.AfterLabel,//相对Before更容易适配
+                i => i.MatchLdarg0(),
+                i => i.MatchLdloc1(),
+                i => i.MatchLdfld(out _),
+                i => i.MatchLdloc2(),
+                i => i.MatchCall<Player>("AddBuff")))
+            {
+                int start = cursor.Index;
+                if (cursor.TryGotoNext(MoveType.AfterLabel,
+                    i => i.MatchLdloc1(),
+                    i => i.MatchLdfld<Item>("consumable"),
+                    i => i.MatchBrfalse(out _)))
+                {
+                    int end = cursor.Index;
+                    cursor.Index = start;
+                    cursor.RemoveRange(end - start);
                 }
             }
-            if (self.CountBuffs() != Player.MaxBuffs)
-            {
-                for (int i = 0; i < 58; i++)
-                {
-                    Item item2 = self.inventory[i];
-                    if (item2.stack > 0 && item2.type > ItemID.None && item2.buffType > 0 && item2.DamageType != DamageClass.Summon)
-                    {
-                        int num2 = item2.buffType;
-                        bool flag = CombinedHooks.CanUseItem(self, item2) && QuickBuff_ShouldBotherUsingThisBuff(self, num2) && num2 != BuffID.WellFed && num2 != 206 && num2 != 207;
-                        if (item2.mana > 0 && flag && self.CheckMana(item2, -1, true, true))
-                        {
-                            self.manaRegenDelay = (int)self.maxRegenDelay;
-                        }
-                        if (self.whoAmI == Main.myPlayer && item2.type == ItemID.Carrot && !Main.runningCollectorsEdition)
-                        {
-                            flag = false;
-                        }
-                        if (num2 == 27)
-                        {
-                            num2 = Main.rand.Next(3);
-                            if (num2 == 0)
-                            {
-                                num2 = 27;
-                            }
-                            if (num2 == 1)
-                            {
-                                num2 = 101;
-                            }
-                            if (num2 == 2)
-                            {
-                                num2 = 102;
-                            }
-                        }
-                        if (flag)
-                        {
-                            ItemLoader.UseItem(item2, self);
-                            legacySoundStyle = item2.UseSound;
-                            int num3 = item2.buffTime;
-                            if (num3 == 0)
-                            {
-                                num3 = 3600;
-                            }
-                            self.AddBuff(num2, num3, true, false);
-                            if (item2.consumable && ItemLoader.ConsumeItem(item2, self))
-                            {
-                                item2.stack--;
-                                if (item2.stack <= 0)
-                                {
-                                    item2.TurnToAir();
-                                }
-                            }
-                            if (self.CountBuffs() == Player.MaxBuffs)
-                            {
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-            if (legacySoundStyle != null)
-            {
-                SoundEngine.PlaySound(legacySoundStyle, new Vector2?(self.position));
-                Recipe.FindRecipes(false);
-            }
-            return;
         }
+
         public static int QuickBuff_FindFoodPriority(int buffType)
         {
             return buffType == 26 || buffType == ModContent.BuffType<腹泻>() ? 1 : buffType == 206 ? 2 : buffType == 207 ? 4 : 0;
@@ -177,7 +119,7 @@ namespace SAA.Content.Sys
                 if (!item2.IsAir)
                 {
                     int hungerheal = item2.GetGlobalItem<HungerforItem>().HealHunger;
-                    if (hungerheal <= hunger && (item == null || hungerheal0 < hungerheal))
+                    if (hungerheal > 0 && hungerheal <= hunger && (item == null || hungerheal0 < hungerheal))
                     {
                         item = item2;
                         hungerheal0 = hungerheal;
@@ -455,7 +397,7 @@ namespace SAA.Content.Sys
                 }
             }
         }
-        public override void GrabRange(Item item, Player player, ref int grabRange)
+        public override void GrabRange(WorldItem item, Player player, ref int grabRange)
         {
             foreach (Projectile p in Main.projectile)
             {

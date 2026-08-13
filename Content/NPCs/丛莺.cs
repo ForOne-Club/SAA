@@ -38,7 +38,7 @@ namespace SAA.Content.NPCs
                 new FlavorTextBestiaryInfoElement("生活在地下丛林的鸟类, 靠着其健壮的身躯和坚硬的喙存在于丛林生态链之上。")
             });
         }
-        public override float SpawnChance(NPCSpawnInfo spawnInfo)
+        public override float SpawnChance(NPC.Spawner spawner)
         {
             return SpawnCondition.UndergroundJungle.Chance * 0.3f;
         }

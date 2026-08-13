@@ -37,7 +37,7 @@ namespace SAA.Content.NPCs
                 new FlavorTextBestiaryInfoElement("成年的短爬兽会对它觉得打得过的生物发动攻击以此来展示给异性短爬兽自己强大的一面。")
             });
         }
-        public override float SpawnChance(NPCSpawnInfo spawnInfo)
+        public override float SpawnChance(NPC.Spawner spawner)
         {
             if (!Main.dayTime)
             {

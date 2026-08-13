@@ -24,7 +24,7 @@ namespace SAA.Content.Planting.Tiles
             this.RegisterTile(Color.Brown);
             RegisterItemDrop(ItemID.DirtBlock);
         }
-        public override void RandomUpdate(int i, int j)
+        public override void RandomUpdate(int i, int j, bool underground)
         {
             Tile tile = Main.tile[i, j - 1];
             bool send = false;

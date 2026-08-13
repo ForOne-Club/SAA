@@ -29,7 +29,7 @@ public class 咬人甘蓝 : ModItem
     {
         //Recipe recipe = CreateRecipe();
         //recipe.AddIngredient(ItemID.Grenade, 5);
-        //recipe.AddRecipeGroup(RecipeGroupID.Wood, 1);
+        //recipe.AddRecipeGroup(RecipeGroups.Wood, 1);
         //recipe.AddTile(ModID<重型组装台>.ID);
         //recipe.ReplaceResult(this, 5);
         //recipe.Register();

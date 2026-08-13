@@ -22,7 +22,7 @@ public abstract class BaseChestTile : ModTile
         TileID.Sets.BasicChest[Type] = true;
         TileID.Sets.DisableSmartCursor[Type] = true;
         TileID.Sets.AvoidedByNPCs[Type] = true;
-        TileID.Sets.InteractibleByNPCs[Type] = true;
+        TileID.Sets.InteractableByNPCs[Type] = true;
         TileID.Sets.IsAContainer[Type] = true;
         TileID.Sets.FriendlyFairyCanLureTo[Type] = true;
         int dust = -1;
@@ -196,7 +196,6 @@ public abstract class BaseChestTile : ModTile
             if (left == player.chestX && top == player.chestY && player.chest != -1)
             {
                 player.chest = -1;
-                Recipe.FindRecipes();
                 SoundEngine.PlaySound(SoundID.MenuClose);
             }
             else
@@ -235,7 +234,6 @@ public abstract class BaseChestTile : ModTile
                         player.OpenChest(left, top, chest);
                     }
 
-                    Recipe.FindRecipes();
                 }
             }
         }

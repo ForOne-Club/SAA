@@ -203,38 +203,6 @@ namespace SAA
         {
             return Main.expertMode ? (Main.masterMode ? mastertime : experttime) : commontime;
         }
-        /// <summary>
-        /// 模式npc弹幕伤害区分
-        /// </summary>
-        public static int ModeDamage(int commondamage, int expertdamage, int masterdamage, bool isProjectile = true, bool ignoreFTW = false)
-        {
-            float mul = (Main.GameModeInfo.EnemyDamageMultiplier + (ignoreFTW ? 0 : Main.getGoodWorld.ToInt())) * (isProjectile ? 2 : 1);
-            switch (Main.GameMode)
-            {
-                case GameModeID.Creative:
-                    {
-                        CreativePowers.DifficultySliderPower power = CreativePowerManager.Instance.GetPower<CreativePowers.DifficultySliderPower>();
-                        if (power.GetIsUnlocked())
-                        {
-                            return (int)(commondamage / (power.StrengthMultiplierToGiveNPCs * 2));
-                        }
-                        return (int)(commondamage / mul);
-                    }
-                default:
-                case GameModeID.Normal:
-                    {
-                        return (int)(commondamage / mul);
-                    }
-                case GameModeID.Expert:
-                    {
-                        return (int)(expertdamage / mul);
-                    }
-                case GameModeID.Master:
-                    {
-                        return (int)(masterdamage / mul);
-                    }
-            }
-        }
         public static List<NPC> FindNPC(Predicate<NPC> predicate)
         {
             List<NPC> list = new();

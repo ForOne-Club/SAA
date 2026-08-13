@@ -149,7 +149,7 @@ namespace SAA.Content.Planting.Tiles.Plants
                 WorldGen.KillTile(i, j, false, false, true);
             }
         }
-        public override void RandomUpdate(int i, int j)
+        public override void RandomUpdate(int i, int j, bool underground)
         {
             TryGrow(i, j, HungerSetting.GrowMagnification);
         }

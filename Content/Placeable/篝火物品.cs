@@ -27,7 +27,7 @@
         {
             Recipe recipe = CreateRecipe();
             recipe.AddIngredient(ItemType, 1);
-            recipe.AddRecipeGroup(RecipeGroupID.IronBar, 3);
+            recipe.AddRecipeGroup(RecipeGroups.IronBar, 3);
             recipe.AddTile(TileID.Anvils);
             recipe.Register();
         }

@@ -6,7 +6,7 @@ namespace SAA.Content.Breeding.Items
         {
             CreateRecipe()
             .AddIngredient(ItemID.Duck)
-            .AddRecipeGroup(RecipeGroupID.IronBar, 5)
+            .AddRecipeGroup(RecipeGroups.IronBar, 5)
             .Register();
         }
     }

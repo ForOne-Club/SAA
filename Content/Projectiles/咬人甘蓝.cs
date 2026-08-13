@@ -117,7 +117,7 @@ public class 咬人甘蓝 : ModProjectile
         Projectile.localAI[2] = Projectile.Center.Y - target.Center.Y;
         Projectile.netUpdate = true;
     }
-    public override bool PreDraw(ref Color lightColor)
+    public override bool PreDraw(Player player, ref Color lightColor)
     {
         Texture2D texture2D = TextureAssets.Projectile[Type].Value;
         int num = texture2D.Height / Main.projFrames[Type];

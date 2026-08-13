@@ -3,4 +3,4 @@ author = 逆风而行的信鸽
 version = 0.1.9.5
 hideCode = false
 hideResources = false
-dllReferences = NetSimplified, ForOneAdvertisementSystem
+dllReferences = NetSimplified

@@ -16,10 +16,6 @@
             Main.lightPet[Type] = false;
             // 决定这个buff会不会显示持续时间，false就是会显示，true就是不会显示，一般宠物buff都不会显示
             Main.buffNoTimeDisplay[Type] = false;
-            // 决定这个buff在专家模式会不会持续时间加长，false是不会，true是会
-            BuffID.Sets.LongerExpertDebuff[Type] = false;//LongerExpertBuff
-                                                         // 如果这个属性为true，pvp的时候就可以给对手加上这个debuff/buff
-            Main.pvpBuff[Type] = false;
             // 决定这个buff是不是一个装饰性宠物，用来判定的，比如消除buff的时候不会消除它
             Main.vanityPet[Type] = false;
         }

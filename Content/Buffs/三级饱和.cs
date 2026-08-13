@@ -11,7 +11,6 @@
             BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
             Main.lightPet[Type] = false;
             Main.buffNoTimeDisplay[Type] = false;
-            BuffID.Sets.LongerExpertDebuff[Type] = false;
             Main.vanityPet[Type] = false;
         }
         public override bool ReApply(Player player, int time, int buffIndex)
