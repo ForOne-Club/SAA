@@ -8,6 +8,7 @@ Tooltips: {
 	3: 可以在草地上种植
 	4: 不是很新鲜了
 	5: 即将腐败
+	6: 可以在水中的沙土里种植
 }
 
 Cook: 使用烹饪锅进行烹饪
@@ -865,6 +866,11 @@ Items: {
 	竹笋: {
 		DisplayName: 竹笋
 		Tooltip: ""
+	}
+
+	海带苗: {
+		// DisplayName: 海带苗
+		// Tooltip: ""
 	}
 }
 

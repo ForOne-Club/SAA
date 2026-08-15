@@ -8,6 +8,7 @@ Tooltips: {
 	3: Can plant on the grass
 	4: It's not very fresh
 	5: About to rot
+	6: Can plant on the sandy soil in the water
 }
 
 Cook: Use a cooking pot to cook
@@ -864,6 +865,11 @@ Items: {
 
 	竹笋: {
 		DisplayName: Bamboo shoot
+		Tooltip: ""
+	}
+
+	海带苗: {
+		DisplayName: 海带苗
 		Tooltip: ""
 	}
 }

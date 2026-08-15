@@ -45,6 +45,8 @@ namespace SAA.Content.Sys
         }
         public override void RandomUpdate(int i, int j, int type, bool underground)
         {
+            if (Main.dayTime && Main.rand.Next(100) < (30 * HungerSetting.GrowMagnification)) 海带苗.GrowSeaweed(i, j);
+            if (!Main.dayTime && Main.rand.Next(100) < (6 * HungerSetting.GrowMagnification)) 海带苗.GrowSeaweed(i, j);
             if (j < Main.maxTilesY - 300 && j > Main.worldSurface)
             {
                 if (WorldGen.genRand.NextBool(200))

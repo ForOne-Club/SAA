@@ -15,6 +15,10 @@ public class 施肥 : ModProjectile
         Projectile.ignoreWater = true;
         Projectile.timeLeft = 180;
     }
+    public override bool? CanCutTiles()
+    {
+        return false;
+    }
     public override void AI()
     {
         if (Projectile.ai[0] == 0)

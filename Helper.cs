@@ -3,9 +3,7 @@ using SAA.Content.Foods;
 using SAA.Content.Planting.Tiles.Plants;
 using SAA.Content.Sys;
 using Terraria.Enums;
-using Terraria.GameContent.Creative;
 using Terraria.GameContent.ItemDropRules;
-using Terraria.ID;
 
 namespace SAA
 {
@@ -101,7 +99,7 @@ namespace SAA
             {
                 bufftype = item.buffType;
                 bufftime = item.buffTime;
-                return bufftime > 0 && (bufftype == 26 || bufftype == 206 || bufftype == 207||bufftype == ModContent.BuffType<腹泻>());
+                return bufftime > 0 && (bufftype == 26 || bufftype == 206 || bufftype == 207 || bufftype == ModContent.BuffType<腹泻>());
             }
             return false;
         }
@@ -237,9 +235,12 @@ namespace SAA
                 for (int j = minY; j < maxY; j++)
                 {
                     Tile tile = Framing.GetTileSafely(i, j);
-                    if (tile.HasTile && TileLoader.GetTile(tile.TileType) is Plant plant)
+                    if (tile.HasTile)
                     {
-                        plant.TryGrow(i, j, growMagnification, needDayTime, needWet);
+                        if (TileLoader.GetTile(tile.TileType) is Plant plant)
+                            plant.TryGrow(i, j, growMagnification, needDayTime, needWet);
+                        else if (tile.TileType == TileID.Seaweed && ((Main.dayTime && Main.rand.Next(100) < (30 * growMagnification))|| (!Main.dayTime && Main.rand.Next(100) < (6 * growMagnification))))
+                            海带苗.GrowSeaweed(i, j);
                     }
                 }
             }

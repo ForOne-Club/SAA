@@ -21,7 +21,51 @@ namespace SAA.Content.Sys
         public override void Load()
         {
             IL_Player.QuickBuff += IL_Player_QuickBuff;//变成了快速吃饱，悲
+            On_Player.QuickBuff_ShouldBotherUsingThisBuff += On_Player_QuickBuff_ShouldBotherUsingThisBuff;
             base.Load();
+        }
+
+        private bool On_Player_QuickBuff_ShouldBotherUsingThisBuff(On_Player.orig_QuickBuff_ShouldBotherUsingThisBuff orig, Player self, int attemptedType)
+        {
+            bool result = true;
+            for (int i = 0; i < Player.MaxBuffs; i++)
+            {
+                if (attemptedType == 27 && (self.buffType[i] == 27 || self.buffType[i] == 101 || self.buffType[i] == 102))
+                {
+                    result = false;
+                    break;
+                }
+                if (BuffID.Sets.IsWellFed[attemptedType] && BuffID.Sets.IsWellFed[self.buffType[i]])
+                {
+                    result = false;
+                    break;
+                }
+                if (self.buffType[i] == attemptedType)
+                {
+                    result = false;
+                    break;
+                }
+                if (Main.meleeBuff[attemptedType] && Main.meleeBuff[self.buffType[i]])
+                {
+                    result = false;
+                    break;
+                }
+            }
+            if (Main.lightPet[attemptedType] || Main.vanityPet[attemptedType])
+            {
+                for (int j = 0; j < Player.MaxBuffs; j++)
+                {
+                    if (Main.lightPet[self.buffType[j]] && Main.lightPet[attemptedType])
+                    {
+                        result = false;
+                    }
+                    if (Main.vanityPet[self.buffType[j]] && Main.vanityPet[attemptedType])
+                    {
+                        result = false;
+                    }
+                }
+            }
+            return result;
         }
 
         private void IL_Player_QuickBuff(ILContext il)
@@ -58,6 +102,24 @@ namespace SAA.Content.Sys
                     cursor.RemoveRange(end - start);
                 }
             }
+            // 通过删除后面代码确定快速增益问题来自后面的代码
+            //if (cursor.TryGotoNext(MoveType.AfterLabel,//相对Before更容易适配
+            //    i => i.MatchLdarg0(),
+            //    i => i.MatchCall(out _),
+            //    i => i.MatchCall(out _),
+            //    i => i.MatchBeq(out _),
+            //    i => i.MatchLdcI4(out _),
+            //    i => i.MatchStloc3()))
+            //{
+            //    int start = cursor.Index;
+            //    if (cursor.TryGotoNext(MoveType.AfterLabel,
+            //        i => i.MatchRet()))
+            //    {
+            //        int end = cursor.Index;
+            //        cursor.Index = start;
+            //        cursor.RemoveRange(end - start);
+            //    }
+            //}
         }
 
         public static int QuickBuff_FindFoodPriority(int buffType)

@@ -197,7 +197,7 @@ public class HungerforPlayer : ModPlayer
                 else if (Hunger < 40) { }
                 else if (Hunger < 60) type = ModContent.BuffType<一级饱和>();
                 else if (Hunger < 80) type = ModContent.BuffType<二级饱和>();
-                else if (Hunger <= 100.5f) type = ModContent.BuffType<三级饱和>();
+                else type = ModContent.BuffType<三级饱和>();
             }
             HungerClear(HungerBuff, type);
             if (type >= 0) HungerBuffAdd(type);
@@ -275,14 +275,9 @@ public class HungerforPlayer : ModPlayer
     }
     public virtual void HungerBuffAdd(int type)
     {
-        if (Player.HasBuff(type))
+        if (!Player.HasBuff(type))//不需要续杯因为有属性可以使Buff永恒
         {
-            int i = Player.FindBuffIndex(type);
-            Player.buffTime[i] = 2;
-        }
-        else
-        {
-            Player.AddBuff(type, 2);
+            Player.AddBuff(type, 10);
             if (type == ModContent.BuffType<饿瘪了>())
             {
                 EmoteBubble.MakeLocalPlayerEmote(148);
