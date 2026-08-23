@@ -11,6 +11,7 @@ global using Terraria.Localization;
 global using Terraria.ModLoader;
 global using Terraria.ObjectData;
 using NetSimplified;
+using SAA.Content.Buffs;
 using SAA.Content.Sys;
 using System.IO;
 using System.Reflection;
@@ -31,12 +32,14 @@ namespace SAA
             {
                 qot.Call("IgnoreInfItem", FoodID);
             }
+            HungerforPlayer.HungerBuff = [26, 206, 207, 332, 333, ModContent.BuffType<饿瘪了>(), ModContent.BuffType<一级饱和>(), ModContent.BuffType<二级饱和>(), ModContent.BuffType<三级饱和>(), ModContent.BuffType<强效饱和>(), ModContent.BuffType<超级饱和>(), ModContent.BuffType<吃撑>()];
+            ;
         }
         public override void Load()
         {
             NetModuleLoader.LoadAutoSyncsFrom(Assembly.GetExecutingAssembly());
             NetModuleLoader.LoadNetModules();
-            //���ı�ʳ�����ɳ���
+            //消耗饱食度生成臭臭
             On_Player.TryToPoop += On_Player_TryToPoop;
         }
         public override void HandlePacket(BinaryReader reader, int whoAmI) => NetModule.ReceiveModule(reader, whoAmI);

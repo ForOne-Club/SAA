@@ -27,28 +27,23 @@ namespace SAA.Content.Sys
 
         private bool On_Player_QuickBuff_ShouldBotherUsingThisBuff(On_Player.orig_QuickBuff_ShouldBotherUsingThisBuff orig, Player self, int attemptedType)
         {
-            bool result = true;
             for (int i = 0; i < Player.MaxBuffs; i++)
             {
                 if (attemptedType == 27 && (self.buffType[i] == 27 || self.buffType[i] == 101 || self.buffType[i] == 102))
                 {
-                    result = false;
-                    break;
+                    return false;
                 }
                 if (BuffID.Sets.IsWellFed[attemptedType] && BuffID.Sets.IsWellFed[self.buffType[i]])
                 {
-                    result = false;
-                    break;
+                    return false;
                 }
                 if (self.buffType[i] == attemptedType)
                 {
-                    result = false;
-                    break;
+                    return false;               
                 }
                 if (Main.meleeBuff[attemptedType] && Main.meleeBuff[self.buffType[i]])
                 {
-                    result = false;
-                    break;
+                    return false;
                 }
             }
             if (Main.lightPet[attemptedType] || Main.vanityPet[attemptedType])
@@ -57,15 +52,15 @@ namespace SAA.Content.Sys
                 {
                     if (Main.lightPet[self.buffType[j]] && Main.lightPet[attemptedType])
                     {
-                        result = false;
+                        return false;
                     }
                     if (Main.vanityPet[self.buffType[j]] && Main.vanityPet[attemptedType])
                     {
-                        result = false;
+                        return false;
                     }
                 }
             }
-            return result;
+            return !Main.debuff[attemptedType];
         }
 
         private void IL_Player_QuickBuff(ILContext il)
@@ -183,54 +178,13 @@ namespace SAA.Content.Sys
                     int hungerheal = item2.GetGlobalItem<HungerforItem>().HealHunger;
                     if (hungerheal > 0 && hungerheal <= hunger && (item == null || hungerheal0 < hungerheal))
                     {
+                        if (item2.buffType == ModContent.BuffType<腹泻>()) continue;
                         item = item2;
                         hungerheal0 = hungerheal;
                     }
                 }
             }
             return item;
-        }
-        private bool QuickBuff_ShouldBotherUsingThisBuff(Player player, int attemptedType)
-        {
-            bool result = true;
-            for (int i = 0; i < Player.MaxBuffs; i++)
-            {
-                if (attemptedType == 27 && (player.buffType[i] == 27 || player.buffType[i] == 101 || player.buffType[i] == 102))
-                {
-                    result = false;
-                    break;
-                }
-                if (BuffID.Sets.IsWellFed[attemptedType] && BuffID.Sets.IsWellFed[player.buffType[i]])
-                {
-                    result = false;
-                    break;
-                }
-                if (player.buffType[i] == attemptedType)
-                {
-                    result = false;
-                    break;
-                }
-                if (Main.meleeBuff[attemptedType] && Main.meleeBuff[player.buffType[i]])
-                {
-                    result = false;
-                    break;
-                }
-            }
-            if (Main.lightPet[attemptedType] || Main.vanityPet[attemptedType])
-            {
-                for (int j = 0; j < Player.MaxBuffs; j++)
-                {
-                    if (Main.lightPet[player.buffType[j]] && Main.lightPet[attemptedType])
-                    {
-                        result = false;
-                    }
-                    if (Main.vanityPet[player.buffType[j]] && Main.vanityPet[attemptedType])
-                    {
-                        result = false;
-                    }
-                }
-            }
-            return result;
         }
         public override void OnConsumeItem(Item item, Player player)
         {

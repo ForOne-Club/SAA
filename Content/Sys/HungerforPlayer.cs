@@ -16,7 +16,7 @@ public class HungerforPlayer : ModPlayer
     public float HungerMax = 100.5f;
     public bool HungerBook = false;
     public int PoopTime = 300;//拉臭臭间隔时间
-    internal static int[] HungerBuff = { 26, 206, 207, 332, 333, ModContent.BuffType<饿瘪了>(), ModContent.BuffType<一级饱和>(), ModContent.BuffType<二级饱和>(), ModContent.BuffType<三级饱和>(), ModContent.BuffType<强效饱和>(), ModContent.BuffType<超级饱和>() };
+    public static int[] HungerBuff;
     /// <summary>
     /// 庄稼收成
     /// </summary>
